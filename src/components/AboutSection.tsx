@@ -1,70 +1,58 @@
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
-import { MapPin, Briefcase, GraduationCap } from "lucide-react";
-
-const AboutSection = () => {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
-
-  const stats = [
-    { icon: Briefcase, label: "Internships", value: "3+" },
-    { icon: GraduationCap, label: "B.Tech", value: "69%" },
-    { icon: MapPin, label: "Location", value: "Noida" },
-  ];
-
+import { Section } from "./Shared";
+import {
+  MapPin,
+  Server,
+  Layers,
+  GraduationCap,
+  Activity,
+  Orbit,
+  Briefcase,
+} from "lucide-react";
+const facts = [
+  [
+    Activity,
+    "Production experience",
+    "3+ years building and maintaining web applications.",
+  ],
+  [
+    Server,
+    "Backend engineering",
+    "REST APIs, role-based access and real-time messaging.",
+  ],
+  [
+    Layers,
+    "Full stack",
+    "React interfaces connected to Node.js services and SQL or MongoDB.",
+  ],
+  [MapPin, "Location", "Noida, India"],
+  [GraduationCap, "Education", "B.Tech in Computer Science"],
+  [Orbit, "Current interests", "Chatbot workflows and event-driven systems."],
+  [Briefcase, "Availability", "Open to full-time and freelance work."],
+] as const;
+export default function About() {
   return (
-    <section id="about" className="section-padding section-gradient-1" ref={ref}>
-      <div className="max-w-5xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
-          className="text-center mb-16"
-        >
-          <p className="text-primary text-sm tracking-[0.3em] uppercase mb-3 font-body">
-            Get To Know
+    <Section id="about" title="About me">
+      <div className="bento">
+        <article className="panel lead">
+          <h3>From interface to infrastructure</h3>
+          <p>
+            I’m a full stack software developer. I work with product teams to
+            turn business requirements into tools people use every day, from
+            booking a ride to answering a customer on WhatsApp.
           </p>
-          <h2 className="font-display text-4xl md:text-5xl font-bold text-gradient-gold">
-            About Me
-          </h2>
-        </motion.div>
-
-        <div className="grid md:grid-cols-3 gap-6 mb-12">
-          {stats.map(({ icon: Icon, label, value }, i) => (
-            <motion.div
-              key={label}
-              initial={{ opacity: 0, y: 30 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: 0.2 + i * 0.15 }}
-              whileHover={{ y: -5 }}
-              className="bg-glass gradient-border rounded-xl p-6 text-center gold-glow"
-            >
-              <Icon className="mx-auto mb-3 text-primary" size={28} />
-              <h3 className="font-display text-xl font-semibold text-foreground mb-1">
-                {value}
-              </h3>
-              <p className="text-muted-foreground text-sm font-body">{label}</p>
-            </motion.div>
-          ))}
-        </div>
-
-        <motion.p
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7, delay: 0.5 }}
-          className="text-muted-foreground text-center leading-relaxed max-w-3xl mx-auto font-body text-base md:text-lg"
-        >
-          Aspiring Full Stack Developer with a solid foundation in HTML, CSS, JavaScript,
-          and hands-on experience in React.js for building interactive, responsive web
-          interfaces. Proficient in Git for version control and collaborative development.
-          Continuously expanding backend knowledge with Node.js, Express, and MongoDB,
-          aiming to deliver seamless end-to-end solutions. Known for a growth mindset,
-          quick learning ability, and a passion for building real-world applications.
-        </motion.p>
+          <p>
+            I build responsive React interfaces, design APIs, integrate payments
+            and troubleshoot production systems.
+          </p>
+        </article>
+        {facts.map(([Icon, title, body]) => (
+          <article className="panel" key={title}>
+            <Icon />
+            <h3>{title}</h3>
+            <p>{body}</p>
+          </article>
+        ))}
       </div>
-    </section>
+    </Section>
   );
-};
-
-export default AboutSection;
+}

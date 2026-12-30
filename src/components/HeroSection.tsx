@@ -1,95 +1,95 @@
-import { motion } from "framer-motion";
-import { ArrowDown, Github, Linkedin, Mail, Phone } from "lucide-react";
-
-const heroBg =
-  "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=2000&q=80";
-
-const HeroSection = () => {
+import { move } from "@/lib/move";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, ArrowDown, ChevronRight } from "lucide-react";
+import {
+  SiReact,
+  SiNodedotjs,
+  SiTypescript,
+  SiMongodb,
+  SiMysql,
+} from "react-icons/si";
+import { Resume, Social } from "./Shared";
+import Visual from "./Visual";
+const roles = [
+  "Full Stack Software Developer",
+  "Full Stack Developer",
+  "Backend Developer",
+  "React Developer",
+  "Node.js Developer",
+];
+export default function Hero() {
+  const [role, set] = useState(0);
+  useEffect(() => {
+    const media = matchMedia("(prefers-reduced-motion: reduce)");
+    const timer = setInterval(() => {
+      if (!document.hidden && !media.matches && scrollY < innerHeight)
+        set((i) => (i + 1) % roles.length);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, []);
   return (
-    <section
-      id="home"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
-    >
-      {/* Background */}
-      <div className="absolute inset-0">
-        <img
-          src={heroBg}
-          alt=""
-          className="w-full h-full object-cover opacity-80"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-background/55 to-background/85" />
-      </div>
-
-      <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          <p className="font-body text-sm tracking-[0.3em] uppercase text-primary mb-4">
-            Hello, I'm
+    <section id="home">
+      <div className="wrap hero">
+        <div className="intro">
+          <div className="status">
+            <i />
+            Open to exciting opportunities
+          </div>
+          <h1>
+            Hi, I’m
+            <br />
+            <span>Tushar Sharma.</span>
+          </h1>
+          <div className="role">
+            <ChevronRight />
+            <span key={role}>{roles[role]}</span>
+            <i />
+          </div>
+          <p>
+            I build scalable web applications, intelligent backend systems, and
+            seamless digital experiences.
           </p>
-        </motion.div>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="font-display text-5xl md:text-7xl lg:text-8xl font-bold text-gradient-gold gold-text-glow mb-6"
-        >
-          Tushar Sharma
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="font-body text-lg md:text-xl text-muted-foreground tracking-wide mb-10"
-        >
-          Full Stack Web Developer
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="flex items-center justify-center gap-5 mb-12"
-        >
-          {[
-            { icon: Phone, href: "tel:8860491830" },
-            { icon: Mail, href: "mailto:Tusharsharma4141@gmail.com" },
-            {
-              icon: Linkedin,
-              href: "https://www.linkedin.com/in/tushar-sharma-759a14233/",
-            },
-            { icon: Github, href: "https://github.com/tushar41415" },
-          ].map(({ icon: Icon, href }, i) => (
-            <motion.a
-              key={i}
-              href={href}
-              target="_blank"
-              rel="noreferrer"
-              whileHover={{ scale: 1.15, y: -3 }}
-              whileTap={{ scale: 0.95 }}
-              className="w-12 h-12 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary transition-colors duration-300"
-            >
-              <Icon size={20} />
-            </motion.a>
-          ))}
-        </motion.div>
-
-        <motion.a
-          href="#about"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1, duration: 1 }}
-          className="inline-block animate-float"
-        >
-          <ArrowDown className="text-primary" size={28} />
-        </motion.a>
+          <div className="actions">
+            <a href="#projects" onPointerMove={move} className="btn primary">
+              Explore My Work <ArrowUpRight size={19} />
+            </a>
+            <Resume />
+          </div>
+          <div className="connect">
+            <Social />
+            <a href="#contact">
+              Let’s Connect <ArrowUpRight size={16} />
+            </a>
+          </div>
+        </div>
+        <Visual />
+        <div className="strip">
+          <small>Tech stack</small>
+          <div>
+            <SiReact aria-hidden="true" />
+            React
+          </div>
+          <div>
+            <SiNodedotjs aria-hidden="true" />
+            Node.js
+          </div>
+          <div>
+            <SiTypescript aria-hidden="true" />
+            TypeScript
+          </div>
+          <div>
+            <SiMongodb aria-hidden="true" />
+            MongoDB
+          </div>
+          <div>
+            <SiMysql aria-hidden="true" />
+            MySQL
+          </div>
+          <a aria-label="Scroll to About" href="#about">
+            <ArrowDown size={18} />
+          </a>
+        </div>
       </div>
     </section>
   );
-};
-
-export default HeroSection;
+}

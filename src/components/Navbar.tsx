@@ -1,88 +1,76 @@
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
-
-const links = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Contact", href: "#contact" },
-];
-
-const Navbar = () => {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-
+import { useEffect, useState, useRef } from "react";
+import { Logo, Resume } from "./Shared";
+const links = ["Home", "About", "Skills", "Experience", "Projects", "Contact"];
+export default function Navbar() {
+  const [open, toggle] = useState(false),
+    [active, set] = useState("Home"),
+    [glass, scroll] = useState(false);
+  const btn = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
+    function update() {
+      scroll(scrollY > 24);
+      const current = links
+        .filter(
+          (x) =>
+            document.getElementById(x.toLowerCase())!.getBoundingClientRect()
+              .top <
+            innerHeight * 0.36,
+        )
+        .pop();
+      set(
+        scrollY + innerHeight >= document.documentElement.scrollHeight - 3
+          ? "Contact"
+          : current || "Home",
+      );
+    }
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
   }, []);
-
   return (
-    <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.6 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled ? "bg-glass py-3" : "py-5"
-      }`}
+    <header
+      className={(glass || open ? "glass " : "") + (open ? "opened" : "")}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) toggle(false);
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          toggle(false);
+          btn.current?.focus();
+        }
+      }}
     >
-      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-        <a href="#home" className="font-display text-2xl font-bold text-gradient-gold">
-          TS
-        </a>
-
-        {/* Desktop */}
-        <div className="hidden md:flex items-center gap-8">
-          {links.map((link) => (
+      <div
+        className="wrap bar"
+        onClick={(e) => {
+          if ((e.target as Element).closest("a")) toggle(false);
+        }}
+      >
+        <Logo />
+        <button
+          ref={btn}
+          className="burger"
+          aria-controls="menu"
+          aria-label="Toggle navigation"
+          aria-expanded={open}
+          onClick={() => toggle(!open)}
+        >
+          <i />
+          <i />
+        </button>
+        <nav id="menu">
+          {links.map((x) => (
             <a
-              key={link.href}
-              href={link.href}
-              className="font-body text-sm tracking-widest uppercase text-muted-foreground hover:text-primary transition-colors duration-300"
+              key={x}
+              href={"#" + x.toLowerCase()}
+              aria-current={active === x ? "location" : undefined}
             >
-              {link.label}
+              {x}
             </a>
           ))}
-        </div>
-
-        {/* Mobile toggle */}
-        <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="md:hidden text-foreground"
-        >
-          {mobileOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        </nav>
+        <Resume short />
       </div>
-
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-glass overflow-hidden"
-          >
-            <div className="flex flex-col items-center gap-6 py-8">
-              {links.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="font-body text-sm tracking-widest uppercase text-muted-foreground hover:text-primary transition-colors"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.nav>
+    </header>
   );
-};
-
-export default Navbar;
+}

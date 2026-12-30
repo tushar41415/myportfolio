@@ -1,0 +1,119 @@
+.ai-launch {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  z-index: 29;
+}
+.ai-orb {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  color: white;
+  background: radial-gradient(
+    circle at 25% 15%,
+    #82faff,
+    #206fe7 32%,
+    #4633a0 66%,
+    #b689ff
+  );
+  box-shadow:
+    0 6px 28px #397dea66,
+    inset 0 0 10px #cceeffa8;
+  animation: ai-float 5s ease-in-out infinite;
+}
+.ai-orb:before,
+.ai-orb:after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid #5fcfff55;
+  border-top-color: #b5f4ff;
+  animation: ai-spin 9s linear infinite;
+}
+.ai-orb:after {
+  inset: 4px 9px;
+  border-color: #ffffff60;
+  animation-duration: 13s;
+}
+.ai-orb i {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 13px;
+  height: 13px;
+  background: #79ebff;
+  border: 2px solid #101525;
+  border-radius: 50%;
+}
+.ai-orb:hover {
+  color: white;
+  filter: brightness(1.18);
+  scale: 1.06;
+}
+.ai-tip {
+  position: absolute;
+  bottom: 74px;
+  right: 0;
+  display: flex;
+  align-items: center;
+  width: min(262px, 85vw);
+  padding: 10px 12px 10px 17px;
+  gap: 8px;
+  border: 1px solid #42629b;
+  border-radius: 18px 18px 4px;
+  background: #101b31;
+  box-shadow: 0 12px 40px #0008;
+  font-size: 14px;
+  animation: reveal 0.32s;
+}
+.ai-tip button {
+  text-align: left;
+  padding: 4px;
+}
+@keyframes ai-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ai-float {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+.ai-hidden .ai-orb,
+.ai-hidden .ai-orb:before,
+.ai-hidden .ai-orb:after,
+.ai-hidden .ai-chat * {
+  animation-play-state: paused;
+}
+@media (max-width: 760px) {
+  .ai-orb {
+    width: 48px;
+    height: 48px;
+  }
+  footer.wrap {
+    padding-bottom: 90px;
+  }
+}
+@media (min-width: 761px) {
+  footer.wrap,
+  .strip {
+    padding-right: 74px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ai-chat {
+    transition:
+      opacity 0.17s,
+      display 0.17s allow-discrete,
+      overlay 0.17s allow-discrete;
+  }
+  .ai-chat:not([open]) {
+    opacity: 0;
+  }
+}
